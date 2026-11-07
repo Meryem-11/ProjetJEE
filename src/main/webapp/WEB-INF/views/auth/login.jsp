@@ -34,7 +34,10 @@
         <button type="submit">Se connecter</button>
 
     </form>
-
+<p class="lien-inscription">
+    Pas encore de compte ?
+    <a href="<%= request.getContextPath() %>/inscription">Créer un compte</a>
+</p>
 </div>
 
 </body>

@@ -1185,4 +1185,18 @@ th {
         grid-template-columns: 1fr;
     }
 }
+.login-page .lien-inscription {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-page .lien-inscription a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-page .lien-inscription a:hover {
+    text-decoration: underline;
+}
 
