@@ -28,7 +28,10 @@
 <body>
 
 <div class="container">
-
+<a href="<%= request.getContextPath() %>/admin"
+   style="display:inline-block;margin-bottom:10px;font-size:14px;font-weight:600;color:#52647a;text-decoration:none;">
+    &larr; Tableau de bord
+</a>
     <h1>Gestion des utilisateurs</h1>
 
     <% if (erreur != null) { %>

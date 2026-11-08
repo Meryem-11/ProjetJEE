@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter("/utilisateurs")
+@WebFilter({"/utilisateurs", "/articles", "/admin"})
 public class AuthFilter implements Filter {
 
     @Override

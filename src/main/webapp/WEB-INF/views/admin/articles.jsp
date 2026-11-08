@@ -48,6 +48,10 @@
     <!-- En-tete -->
     <header class="articles-header">
         <div>
+        <a href="<%= contextPath %>/admin"
+           style="display:inline-block;margin-bottom:10px;font-size:13px;font-weight:600;color:#52647a;text-decoration:none;">
+            &larr; Tableau de bord
+        </a><br>
             <span class="articles-subtitle">ESPACE ADMINISTRATION</span>
             <h1>Gestion des articles</h1>
             <p>Gérez votre catalogue de PC et vos produits.</p>

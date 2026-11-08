@@ -57,7 +57,7 @@ public class AuthServlet extends HttpServlet {
         if (utilisateur.getRole() == Role.ADMIN) {
 
             response.sendRedirect(
-                    request.getContextPath() + "/utilisateurs");
+                    request.getContextPath() + "/admin");
 
         } else if (utilisateur.getRole() == Role.CLIENT) {
 
