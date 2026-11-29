@@ -11,14 +11,15 @@ public class UtilisateurDAO {
     public void ajouter(Utilisateur u) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
+            // le debut de la transaction
             em.getTransaction().begin();
-            em.persist(u);
-            em.getTransaction().commit();
+            em.persist(u); //ajouter un user a bdd
+            em.getTransaction().commit();//valider
         } finally {
             em.close();
         }
     }
-
+     //on a creer un objet de type entitymanager puis on l ' utiliser pour modifier dans l'entite utilisateur
     public void modifier(Utilisateur u) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
@@ -28,6 +29,7 @@ public class UtilisateurDAO {
         } finally {
             em.close();
         }
+        //finally pour que le bloc s'execute meme si ya une erreur dans try
     }
 
     public void supprimer(Long id) {

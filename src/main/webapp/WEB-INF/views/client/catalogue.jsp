@@ -58,10 +58,13 @@
 
     <title>Catalogue - PC Store</title>
 
-    <link rel="stylesheet" href="<%= contextPath %>/css/shop.css">
+    <link rel="stylesheet" href="<%= contextPath %>/css/shop.css?v=3">
 </head>
 
-<body class="shop" data-login="<%= contextPath %>/login">
+<body class="shop"
+      data-login="<%= contextPath %>/login"
+      data-inscription="<%= contextPath %>/inscription"
+      data-connecte="<%= utilisateur != null %>">
 
 <!-- ============ EN-TÊTE ============ -->
 <header class="shop-header">
@@ -70,27 +73,29 @@
         <span class="logo-mark"></span>PC<b>STORE</b>
     </a>
 
-    <nav class="shop-nav">
-        <a href="<%= contextPath %>/catalogue" class="active">Catalogue</a>
+  <nav class="shop-nav">
+      <a href="<%= contextPath %>/catalogue" class="active">Catalogue</a>
 
-        <a href="<%= contextPath %>/panier" id="cartLink" class="shop-cart">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="9" cy="21" r="1"/>
-                <circle cx="20" cy="21" r="1"/>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-            </svg>
-            Panier
-            <span id="cartBadge"
-                  class="cart-badge <%= nbPanier == 0 ? "is-empty" : "" %>"><%= nbPanier %></span>
-        </a>
+      <a href="<%= contextPath %>/panier" id="cartLink" class="shop-cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Panier
+          <span id="cartBadge"
+                class="cart-badge <%= nbPanier == 0 ? "is-empty" : "" %>"><%= nbPanier %></span>
+      </a>
 
-        <% if (utilisateur != null) { %>
-        <span class="shop-user">Bonjour, <%= escapeHtml(utilisateur.getPrenom()) %></span>
-        <a href="<%= contextPath %>/logout" class="shop-logout">Déconnexion</a>
-        <% } else { %>
-        <a href="<%= contextPath %>/login" class="shop-logout">Se connecter</a>
-        <% } %>
-    </nav>
+      <% if (utilisateur != null) { %>
+      <a href="<%= contextPath %>/commandes">Mes commandes</a>
+      <span class="shop-user">Bonjour, <%= escapeHtml(utilisateur.getPrenom()) %></span>
+      <a href="<%= contextPath %>/logout" class="shop-logout">Déconnexion</a>
+      <% } else { %>
+      <a href="<%= contextPath %>/login" class="shop-logout">Se connecter</a>
+      <a href="<%= contextPath %>/inscription" class="shop-signup">Créer un compte</a>
+      <% } %>
+  </nav>
 
 </header>
 
@@ -247,7 +252,7 @@
      data-flash="<%= flash != null ? escapeHtml(flash) : "" %>"
      data-ok="<%= flashOk != null && flashOk %>"></div>
 
-<script src="<%= contextPath %>/js/shop.js"></script>
+<script src="<%= contextPath %>/js/shop.js?v=2"></script>
 
 </body>
 </html>

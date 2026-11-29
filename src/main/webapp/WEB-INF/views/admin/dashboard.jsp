@@ -61,12 +61,12 @@
             <span class="admin-link">Gérer les utilisateurs &rarr;</span>
         </a>
 
-        <a href="<%= contextPath %>/articles" class="admin-card">
-            <div class="admin-icon">💻</div>
-            <h2>Articles</h2>
-            <p>Gérer le catalogue : produits, prix, stock et photos.</p>
-            <span class="admin-link">Gérer les articles &rarr;</span>
-        </a>
+       <a href="<%= contextPath %>/articles" class="admin-card">
+           <div class="admin-icon">💻</div>
+           <h2>Articles</h2>
+           <p>Gérer le catalogue : produits, prix, stock et photos.</p>
+           <span class="admin-link">Gérer les articles &rarr;</span>
+       </a>
 
         <div class="admin-card disabled">
             <span class="admin-soon">Bientôt</span>

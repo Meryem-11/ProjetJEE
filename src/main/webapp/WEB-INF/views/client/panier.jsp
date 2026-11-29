@@ -45,7 +45,7 @@
 
     <title>Mon panier - PC Store</title>
 
-    <link rel="stylesheet" href="<%= contextPath %>/css/shop.css">
+    <link rel="stylesheet" href="<%= contextPath %>/css/shop.css?v=3">
 </head>
 
 <body class="shop" data-login="<%= contextPath %>/login">
@@ -58,7 +58,7 @@
 
     <nav class="shop-nav">
         <a href="<%= contextPath %>/catalogue">Catalogue</a>
-
+        <a href="<%= contextPath %>/commandes">Mes commandes</a>
         <a href="<%= contextPath %>/panier" id="cartLink" class="shop-cart active">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="9" cy="21" r="1"/>
@@ -171,8 +171,11 @@
                 <strong><%= String.format(Locale.FRANCE, "%,.2f", total) %> DH</strong>
             </div>
 
-            <button type="button" class="btn-order" disabled>Passer la commande</button>
-            <p class="sum-note">La validation de commande sera disponible prochainement.</p>
+            <form method="post" action="<%= contextPath %>/commandes"
+                  onsubmit="return confirm('Confirmer votre commande ?');">
+                <input type="hidden" name="action" value="valider">
+                <button type="submit" class="btn-order">Passer la commande</button>
+            </form>
 
             <form method="post" action="<%= contextPath %>/panier"
                   onsubmit="return confirm('Vider tout le panier ?');">
@@ -198,7 +201,7 @@
      data-flash="<%= flash != null ? escapeHtml(flash) : "" %>"
      data-ok="<%= flashOk != null && flashOk %>"></div>
 
-<script src="<%= contextPath %>/js/shop.js"></script>
+<script src="<%= contextPath %>/js/shop.js?v=2"></script>
 
 </body>
 </html>

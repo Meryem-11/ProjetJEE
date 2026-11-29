@@ -1,0 +1,90 @@
+Structure du dossier
+Le numéro de série du volume est F8FE-0C90
+C:.
+|   .gitignore
+|   docker-compose.yaml
+|   pom.xml
+|   structure.txt
+|   
++---.idea
+|       .gitignore
+|       compiler.xml
+|       encodings.xml
+|       jarRepositories.xml
+|       misc.xml
+|       vcs.xml
+|       
++---.smarttomcat
+|   \---GestionDeCmds
+|       \---conf
+|               catalina.policy
+|               catalina.properties
+|               context.xml
+|               jaspic-providers.xml
+|               jaspic-providers.xsd
+|               logging.properties
+|               server.xml
+|               tomcat-users.xml
+|               tomcat-users.xsd
+|               web.xml
+|               
+\---src
+    \---main
+        +---java
+        |   \---com
+        |       \---gestion
+        |           +---config
+        |           |       JPAUtil.java
+        |           |       
+        |           +---controller
+        |           |       ArticleServlet.java
+        |           |       AuthServlet.java
+        |           |       CatalogueServlet.java
+        |           |       UtilisateurServlet.java
+        |           |       
+        |           +---dao
+        |           |       ArticleDAO.java
+        |           |       UtilisateurDAO.java
+        |           |       
+        |           +---filter
+        |           |       AuthFilter.java
+        |           |       
+        |           +---model
+        |           |       Article.java
+        |           |       Role.java
+        |           |       Utilisateur.java
+        |           |       
+        |           \---service
+        |                   ArticleService.java
+        |                   UtilisateurService.java
+        |                   
+        +---resources
+        |   \---META-INF
+        |           persistence.xml
+        |           
+        \---webapp
+            |   index.jsp
+            |   
+            +---css
+            |       style.css
+            |       
+            +---images
+            |       lenovo.png
+            |       
+            +---js
+            |       script.js
+            |       
+            \---WEB-INF
+                |   web.xml
+                |   
+                \---views
+                    +---admin
+                    |       articles.jsp
+                    |       utilisateurs.jsp
+                    |       
+                    +---auth
+                    |       login.jsp
+                    |       
+                    \---client
+                            catalogue.jsp
+                            

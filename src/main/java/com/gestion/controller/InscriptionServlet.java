@@ -50,8 +50,8 @@ public class InscriptionServlet extends HttpServlet {
             // Connexion automatique puis accès à la page d'accueil (catalogue)
             Utilisateur utilisateur = service.authentifier(email, mdp);
 
-            request.changeSessionId();
             HttpSession session = request.getSession();
+            request.changeSessionId();
             session.setAttribute("utilisateur", utilisateur);
 
             response.sendRedirect(request.getContextPath() + "/catalogue");

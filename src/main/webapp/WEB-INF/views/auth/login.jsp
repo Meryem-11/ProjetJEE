@@ -38,6 +38,9 @@
     Pas encore de compte ?
     <a href="<%= request.getContextPath() %>/inscription">Créer un compte</a>
 </p>
+<p class="lien-inscription">
+    <a href="<%= request.getContextPath() %>/catalogue">&larr; Retour au catalogue</a>
+</p>
 </div>
 
 </body>

@@ -51,7 +51,9 @@
         Déjà un compte ?
         <a href="<%= request.getContextPath() %>/login">Se connecter</a>
     </p>
-
+<p class="lien-inscription">
+    <a href="<%= request.getContextPath() %>/catalogue">&larr; Retour au catalogue</a>
+</p>
 </div>
 
 </body>

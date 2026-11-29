@@ -62,7 +62,7 @@ public class ArticleService {
             return dao.listerTous();
         }
 
-        return dao.rechercher(motCle.trim());
+        return dao.rechercher(motCle.trim());// trim pour supprimmer les espaces
     }
 
     // Verifier les informations de l'article

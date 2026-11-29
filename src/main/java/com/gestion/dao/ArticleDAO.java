@@ -14,8 +14,12 @@ public class ArticleDAO {
     public void ajouter(Article article) {
         EntityManager em = JPAUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();
-
+        //Au lieu d'écrire chaque fois :
+        //em.getTransaction().begin();
+        //em.getTransaction().commit();
+        //Nous pouvons utiliser directement tx
         try {
+
             tx.begin();
             em.persist(article);
             tx.commit();
