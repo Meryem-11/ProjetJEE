@@ -5,14 +5,10 @@
              version="3.0">
 
     <persistence-unit name="GestionCommandesPU" transaction-type="RESOURCE_LOCAL">
-        <!-- pour montrer qu'on a utiliser hebirnate comme fourni de jpa-->
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-      <!--pour dire a jpa de ces classes doivent
-      prise en compte comme des entites-->
+
         <class>com.gestion.model.Utilisateur</class>
         <class>com.gestion.model.Article</class>
-        <class>com.gestion.model.Commande</class>
-        <class>com.gestion.model.LigneDeCommande</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver"

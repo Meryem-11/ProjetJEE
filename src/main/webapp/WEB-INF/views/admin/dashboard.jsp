@@ -68,13 +68,12 @@
            <span class="admin-link">Gérer les articles &rarr;</span>
        </a>
 
-        <div class="admin-card disabled">
-            <span class="admin-soon">Bientôt</span>
+        <a href="<%= contextPath %>/admin/commandes" class="admin-card">
             <div class="admin-icon">🧾</div>
             <h2>Commandes</h2>
             <p>Consulter les commandes des clients et suivre leur statut.</p>
             <span class="admin-link">Gérer les commandes &rarr;</span>
-        </div>
+        </a>
 
     </section>
 

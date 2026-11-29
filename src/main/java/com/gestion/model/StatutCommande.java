@@ -1,9 +1,11 @@
+
 package com.gestion.model;
 
 public enum StatutCommande {
 
     EN_ATTENTE("En attente"),
-    VALIDEE("Validée"),
+    CONFIRMEE("Confirmée"),
+    EXPEDIEE("Expédiée"),
     LIVREE("Livrée"),
     ANNULEE("Annulée");
 
@@ -13,7 +15,7 @@ public enum StatutCommande {
         this.libelle = libelle;
     }
 
-    // Texte affiché dans les pages
+    // Texte affiche dans les pages
     public String getLibelle() {
         return libelle;
     }

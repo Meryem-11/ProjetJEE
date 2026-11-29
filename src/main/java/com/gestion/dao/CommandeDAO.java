@@ -148,4 +148,166 @@ public class CommandeDAO {
             em.close();
         }
     }
+
+    // Toutes les commandes, avec leurs clients et leurs articles
+    public List<Commande> listerToutes() {
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            return em.createQuery(
+                    "SELECT DISTINCT c FROM Commande c "
+                            + "JOIN FETCH c.utilisateur "
+                            + "LEFT JOIN FETCH c.lignes l "
+                            + "LEFT JOIN FETCH l.article "
+                            + "ORDER BY c.dateCmd DESC, c.id DESC",
+                    Commande.class
+            ).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    // Recherche une commande par son identifiant
+    public Commande trouverParId(Long idCommande) {
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            List<Commande> resultats = em.createQuery(
+                    "SELECT DISTINCT c FROM Commande c "
+                            + "JOIN FETCH c.utilisateur "
+                            + "LEFT JOIN FETCH c.lignes l "
+                            + "LEFT JOIN FETCH l.article "
+                            + "WHERE c.id = :id",
+                    Commande.class
+            ).setParameter("id", idCommande).getResultList();
+
+            return resultats.isEmpty() ? null : resultats.get(0);
+        } finally {
+            em.close();
+        }
+    }
+
+    // Modifie le statut d'une commande depuis l'espace ADMIN
+    public void modifierStatut(Long idCommande, StatutCommande nouveauStatut) {
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+
+            Commande commande = em.find(
+                    Commande.class,
+                    idCommande,
+                    LockModeType.PESSIMISTIC_WRITE
+            );
+
+            if (commande == null) {
+                throw new IllegalArgumentException("Commande introuvable.");
+            }
+
+            StatutCommande ancienStatut = commande.getStatut();
+
+            boolean transitionValide =
+                    (ancienStatut == StatutCommande.EN_ATTENTE
+                            && (nouveauStatut == StatutCommande.CONFIRMEE
+                            || nouveauStatut == StatutCommande.ANNULEE))
+                            ||
+                            (ancienStatut == StatutCommande.CONFIRMEE
+                                    && (nouveauStatut == StatutCommande.EXPEDIEE
+                                    || nouveauStatut == StatutCommande.ANNULEE))
+                            ||
+                            (ancienStatut == StatutCommande.EXPEDIEE
+                                    && nouveauStatut == StatutCommande.LIVREE);
+
+            if (!transitionValide) {
+                throw new IllegalArgumentException(
+                        "Cette modification de statut n'est pas autorisée."
+                );
+            }
+
+            // Si la commande est annulée, on remet les articles en stock
+            if (nouveauStatut == StatutCommande.ANNULEE) {
+                remettreStock(em, commande);
+            }
+
+            commande.setStatut(nouveauStatut);
+
+            tx.commit();
+
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    // Supprime une commande depuis l'espace ADMIN
+    public void supprimer(Long idCommande) {
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+
+            Commande commande = em.find(
+                    Commande.class,
+                    idCommande,
+                    LockModeType.PESSIMISTIC_WRITE
+            );
+
+            if (commande == null) {
+                throw new IllegalArgumentException("Commande introuvable.");
+            }
+
+            StatutCommande statut = commande.getStatut();
+
+            if (statut == StatutCommande.EXPEDIEE
+                    || statut == StatutCommande.LIVREE) {
+                throw new IllegalArgumentException(
+                        "Impossible de supprimer une commande expédiée ou livrée."
+                );
+            }
+
+            // Une commande non annulée a déjà diminué le stock
+            if (statut != StatutCommande.ANNULEE) {
+                remettreStock(em, commande);
+            }
+
+            em.remove(commande);
+
+            tx.commit();
+
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    // Remet en stock les articles d'une commande
+    private void remettreStock(EntityManager em, Commande commande) {
+        for (LigneDeCommande ligne : commande.getLignes()) {
+
+            Article article = em.find(
+                    Article.class,
+                    ligne.getArticle().getId(),
+                    LockModeType.PESSIMISTIC_WRITE
+            );
+
+            if (article == null) {
+                throw new IllegalStateException(
+                        "Un article de cette commande est introuvable."
+                );
+            }
+
+            article.setStock(article.getStock() + ligne.getQuantite());
+        }
+    }
+
 }
