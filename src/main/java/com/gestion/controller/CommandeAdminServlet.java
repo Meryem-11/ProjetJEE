@@ -1,4 +1,3 @@
-
 package com.gestion.controller;
 
 import com.gestion.model.Commande;
@@ -136,8 +135,12 @@ public class CommandeAdminServlet extends HttpServlet {
             );
         }
 
-        response.sendRedirect(
-                request.getContextPath() + "/admin/commandes"
-        );
+        String retour = request.getParameter("retour");
+
+        if ("detail".equals(retour) && idParam != null && idParam.matches("\\d+")) {
+            response.sendRedirect(request.getContextPath() + "/admin/commandes?id=" + idParam);
+        } else {
+            response.sendRedirect(request.getContextPath() + "/admin/commandes");
+        }
     }
 }

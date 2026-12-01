@@ -181,7 +181,7 @@ button {
     gap: 24px;
     padding: 40px 44px;
     border-radius: 22px;
-  background: linear-gradient(120deg, var(--hero-from) 0%, var(--hero-to) 55%, #ffffff 100%);
+    background: linear-gradient(120deg, var(--hero-from) 0%, var(--hero-to) 55%, #ffffff 100%);
     border: 1px solid var(--hero-line);
 }
 
@@ -194,7 +194,7 @@ button {
     padding: 5px 12px;
     border-radius: 999px;
     background: #fff;
-       border: 1px solid var(--hero-line);
+    border: 1px solid var(--hero-line);
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 1.4px;
@@ -229,7 +229,7 @@ button {
     color: #fff;
     font-size: 15px;
     font-weight: 600;
-        box-shadow: 0 8px 18px rgba(var(--brand-rgb), .25);
+    box-shadow: 0 8px 18px rgba(var(--brand-rgb), .25);
     transition: background .2s, transform .2s;
 }
 
@@ -291,7 +291,7 @@ button {
 
 .shop-search:focus-within {
     border-color: var(--brand);
-        box-shadow: 0 0 0 3px rgba(var(--brand-rgb), .15);
+    box-shadow: 0 0 0 3px rgba(var(--brand-rgb), .15);
 }
 
 .shop-search input {
@@ -1016,9 +1016,14 @@ button {
     color: var(--warn);
 }
 
-.st-VALIDEE {
-    background: var(--brand-soft);
-    color: var(--brand);
+.st-CONFIRMEE {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.st-EXPEDIEE {
+    background: #ede9fe;
+    color: #6d28d9;
 }
 
 .st-LIVREE {
@@ -1222,4 +1227,85 @@ button {
 .modal-btn.primary:hover {
     background: var(--brand-dark);
     color: #fff;
+}
+/* ---------- Suivi de commande ---------- */
+.track {
+    display: flex;
+    list-style: none;
+    padding: 22px 22px 8px;
+}
+
+.track-step {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.track-step::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: var(--line);
+}
+
+.track-step:first-child::before {
+    display: none;
+}
+
+.track-dot {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.track-label {
+    display: block;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.track-step.done,
+.track-step.current {
+    color: var(--ink);
+}
+
+.track-step.done::before,
+.track-step.current::before {
+    background: var(--brand);
+}
+
+.track-step.done .track-dot {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.track-step.current .track-dot {
+    border-color: var(--brand);
+    color: var(--brand);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.track-cancel {
+    margin: 18px 22px 4px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 600;
 }

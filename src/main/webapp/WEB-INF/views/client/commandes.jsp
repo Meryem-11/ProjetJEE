@@ -16,7 +16,10 @@
 
 <%
     String contextPath = request.getContextPath();
-
+    StatutCommande[] etapes = {
+            StatutCommande.EN_ATTENTE, StatutCommande.CONFIRMEE,
+            StatutCommande.EXPEDIEE, StatutCommande.LIVREE
+    };
     List<Commande> commandes = (List<Commande>) request.getAttribute("commandes");
     if (commandes == null) {
         commandes = new ArrayList<>();
@@ -51,7 +54,7 @@
 
     <title>Mes commandes - PC Store</title>
 
- <link rel="stylesheet" href="<%= contextPath %>/css/shop.css?v=6">
+    <link rel="stylesheet" href="<%= contextPath %>/css/shop.css?v=7">
 </head>
 
 <body class="shop" data-login="<%= contextPath %>/login">
@@ -111,6 +114,27 @@
         <article class="order-card">
 
             <div class="order-head">
+                <% if (c.getStatut() == StatutCommande.ANNULEE) { %>
+
+                <div class="track-cancel">
+                    Cette commande a été annulée. Les articles ont été remis en stock.
+                </div>
+
+                <% } else { %>
+
+                <ol class="track">
+                    <% for (int i = 0; i < etapes.length; i++) {
+                        int pos = c.getStatut().ordinal();
+                        boolean fait = c.getStatut() == StatutCommande.LIVREE || i < pos;
+                        String etat = fait ? "done" : (i == pos ? "current" : ""); %>
+                    <li class="track-step <%= etat %>">
+                        <span class="track-dot"><%= fait ? "✓" : String.valueOf(i + 1) %></span>
+                        <span class="track-label"><%= etapes[i].getLibelle() %></span>
+                    </li>
+                    <% } %>
+                </ol>
+
+                <% } %>
                 <div>
                     <span class="order-id">Commande n° <%= c.getId() %></span>
                     <span class="order-date"><%= c.getDateCmd().format(format) %></span>
