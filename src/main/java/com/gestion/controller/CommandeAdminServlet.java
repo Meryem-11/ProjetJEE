@@ -1,3 +1,4 @@
+
 package com.gestion.controller;
 
 import com.gestion.model.Commande;
@@ -27,7 +28,8 @@ public class CommandeAdminServlet extends HttpServlet {
         String idParam = request.getParameter("id");
 
         try {
-            // Si aucun ID n'est fourni, afficher toutes les commandes
+
+            // Afficher toutes les commandes
             if (idParam == null || idParam.isBlank()) {
 
                 request.setAttribute(
@@ -40,7 +42,8 @@ public class CommandeAdminServlet extends HttpServlet {
                 ).forward(request, response);
 
             } else {
-                // Sinon, afficher le detail de la commande demandee
+
+                // Afficher le detail d'une commande
                 Long id = Long.parseLong(idParam);
 
                 Commande commande = service.trouverCommande(id);
@@ -53,12 +56,14 @@ public class CommandeAdminServlet extends HttpServlet {
             }
 
         } catch (NumberFormatException e) {
+
             response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,
                     "Identifiant de commande invalide."
             );
 
         } catch (IllegalArgumentException e) {
+
             response.sendError(
                     HttpServletResponse.SC_NOT_FOUND,
                     e.getMessage()
@@ -74,10 +79,13 @@ public class CommandeAdminServlet extends HttpServlet {
 
         String action = request.getParameter("action");
         String idParam = request.getParameter("id");
+        String retour = request.getParameter("retour");
 
         HttpSession session = request.getSession();
 
         try {
+
+            // Verifier l'identifiant de la commande
             if (idParam == null || idParam.isBlank()) {
                 throw new IllegalArgumentException(
                         "Identifiant de commande manquant."
@@ -118,15 +126,20 @@ public class CommandeAdminServlet extends HttpServlet {
                 );
 
             } else {
+
                 throw new IllegalArgumentException(
                         "Action non reconnue."
                 );
             }
 
         } catch (IllegalArgumentException e) {
+
+            // Afficher les erreurs de validation
             session.setAttribute("flash", e.getMessage());
+
         } catch (Exception e) {
 
+            // Enregistrer les erreurs inattendues
             log("Erreur lors du traitement d'une commande", e);
 
             session.setAttribute(
@@ -135,12 +148,22 @@ public class CommandeAdminServlet extends HttpServlet {
             );
         }
 
-        String retour = request.getParameter("retour");
+        // Choisir la page de retour
+        if ("detail".equals(retour)
+                && idParam != null
+                && idParam.matches("\\d+")) {
 
-        if ("detail".equals(retour) && idParam != null && idParam.matches("\\d+")) {
-            response.sendRedirect(request.getContextPath() + "/admin/commandes?id=" + idParam);
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/admin/commandes?id="
+                            + idParam
+            );
+
         } else {
-            response.sendRedirect(request.getContextPath() + "/admin/commandes");
+
+            response.sendRedirect(
+                    request.getContextPath() + "/admin/commandes"
+            );
         }
     }
 }
